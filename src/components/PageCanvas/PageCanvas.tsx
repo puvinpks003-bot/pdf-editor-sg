@@ -3,6 +3,7 @@ import type { RenderTask } from 'pdfjs-dist';
 import {
   AnnotateElement,
   EditorElement,
+  ExistingFormField,
   FormElement,
   LinkElement,
   PageModel,
@@ -12,6 +13,9 @@ import {
   TextItemSpan,
   WhiteoutElement,
 } from '../../types/editor';
+
+const EMPTY_TEXT_SPANS: TextItemSpan[] = [];
+const EMPTY_EXISTING_FORMS: ExistingFormField[] = [];
 import { createId, useEditorStore } from '../../store/useEditorStore';
 import { getActivePdfProxy } from '../../utils/pdfDocumentCache';
 import {
@@ -62,9 +66,11 @@ export const PageCanvas: React.FC<PageCanvasProps> = ({
   const toolDefaults = useEditorStore((s) => s.toolDefaults);
   const selectedElementId = useEditorStore((s) => s.selectedElementId);
   const elements = useEditorStore((s) => s.elements);
-  const textSpans = useEditorStore((s) => s.textSpansByPage[page.id] ?? []);
+  const textSpans = useEditorStore(
+    (s) => s.textSpansByPage[page.id] ?? EMPTY_TEXT_SPANS
+  );
   const existingForms = useEditorStore(
-    (s) => s.existingFormsByPage[page.id] ?? []
+    (s) => s.existingFormsByPage[page.id] ?? EMPTY_EXISTING_FORMS
   );
   const existingFormValues = useEditorStore((s) => s.existingFormValues);
   const replacedTextSpanIds = useEditorStore((s) => s.replacedTextSpanIds);
