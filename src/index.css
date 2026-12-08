@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f3f4f6;
+    color: #0f172a;
+  }
+}
+
+/* Custom thin scrollbars for workspace & sidebar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Signature font classes */
+.font-sig-great-vibes {
+  font-family: 'Great Vibes', cursive;
+}
+.font-sig-dancing {
+  font-family: 'Dancing Script', cursive;
+}
+.font-sig-allura {
+  font-family: 'Allura', cursive;
+}
+.font-sig-pacifico {
+  font-family: 'Pacifico', cursive;
+}
+.font-sig-alex-brush {
+  font-family: 'Alex Brush', cursive;
+}
